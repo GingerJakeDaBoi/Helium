@@ -3,7 +3,7 @@ package org.noble.helium.screens.tests;
 import com.badlogic.gdx.graphics.Color;
 
 import com.badlogic.gdx.math.Vector3;
-import org.noble.helium.actors.Enemy;
+import org.noble.helium.subsystems.actors.Enemy;
 import org.noble.helium.math.Dimensions3;
 import org.noble.helium.rendering.HeliumModelBuilder;
 import org.noble.helium.screens.HeliumLevel;
@@ -20,10 +20,10 @@ public class PhysicsTest extends HeliumLevel {
   public void init() {
     super.init();
     Audio.getInstance().playSound("Haggstrom.mp3");
-    actorHandler.addActor(new Enemy(new WorldObject(modelBuilder.create(HeliumModelBuilder.Shape.CUBE,
+    new Enemy(new WorldObject(modelBuilder.create(HeliumModelBuilder.Shape.CUBE,
         textureHandler.getTexture(Color.RED), new Dimensions3(2f, 2f, 2f)),
         new Vector3(100f, 5f, 0f), WorldObject.CollisionType.NONE), 10,
-        10, 5f, player));
+        10, 5f, player);
 
     new WorldObject(modelBuilder.create(HeliumModelBuilder.Shape.CUBE, textureHandler.getTexture(Color.CORAL),
         new Dimensions3(50f, 100f, 5f)),new Vector3(0f, 10f, 20f),WorldObject.CollisionType.STANDARD);

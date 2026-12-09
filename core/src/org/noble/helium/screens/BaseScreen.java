@@ -5,8 +5,8 @@ import com.badlogic.gdx.math.Vector3;
 import com.badlogic.gdx.utils.viewport.ScreenViewport;
 import com.badlogic.gdx.utils.viewport.Viewport;
 import org.noble.helium.Helium;
-import org.noble.helium.actors.PlayerController;
-import org.noble.helium.handling.ActorHandler;
+import org.noble.helium.subsystems.actors.PlayerController;
+import org.noble.helium.subsystems.actors.Actors;
 import org.noble.helium.subsystems.world.World;
 import org.noble.helium.handling.TextureHandler;
 import org.noble.helium.rendering.HeliumModelBatch;
@@ -20,7 +20,6 @@ public class BaseScreen implements Screen {
   public final TextureHandler textureHandler;
   public final HeliumModelBuilder modelBuilder;
   public final World world;
-  public final ActorHandler actorHandler;
   private final Viewport viewport;
 
   public BaseScreen() {
@@ -29,7 +28,6 @@ public class BaseScreen implements Screen {
     player = PlayerController.getInstance();
     modelBuilder = HeliumModelBuilder.getInstance();
     world = World.getInstance();
-    actorHandler = ActorHandler.getInstance();
     textureHandler = TextureHandler.getInstance();
     game.setState(Helium.State.PLAY);
     viewport = new ScreenViewport(player.getCamera());
@@ -44,7 +42,6 @@ public class BaseScreen implements Screen {
   public void render(float delta) {
     if(game.getState() == Helium.State.PLAY) {
       player.update();
-      actorHandler.update();
     }
   }
 
@@ -77,6 +74,6 @@ public class BaseScreen implements Screen {
   @Override
   public void dispose() {
     world.clear();
-    actorHandler.clear();
+    Actors.getInstance().clear();
   }
 }

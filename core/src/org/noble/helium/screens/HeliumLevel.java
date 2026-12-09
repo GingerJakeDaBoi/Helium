@@ -1,6 +1,6 @@
 package org.noble.helium.screens;
 
-import org.noble.helium.actors.PlayerController;
+import org.noble.helium.subsystems.actors.PlayerController;
 
 public abstract class HeliumLevel extends BaseScreen {
   public boolean m_hasInit = false;

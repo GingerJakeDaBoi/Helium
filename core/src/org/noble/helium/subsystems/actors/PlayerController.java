@@ -1,9 +1,8 @@
-package org.noble.helium.actors;
+package org.noble.helium.subsystems.actors;
 
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.PerspectiveCamera;
-import com.badlogic.gdx.graphics.g3d.Model;
 import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.math.Quaternion;
 import com.badlogic.gdx.math.Vector3;
@@ -27,13 +26,13 @@ public class PlayerController extends Actor {
   private EulerAngles cameraRotation;
 
   private PlayerController() {
-    super(null, 100, 8f);
+    super(
+        new WorldObject(
+            HeliumModelBuilder.getInstance().create(HeliumModelBuilder.Shape.CUBE,
+            TextureHandler.getInstance().getTexture(Color.WHITE), new Dimensions3(5f, 15f, 5f)),
+            new Vector3(), WorldObject.CollisionType.STANDARD),
+        100, 8f);
     engine = Helium.getInstance();
-
-    HeliumModelBuilder modelBuilder = HeliumModelBuilder.getInstance();
-    TextureHandler textureHandler = TextureHandler.getInstance();
-    Model model = modelBuilder.create(HeliumModelBuilder.Shape.CUBE, textureHandler.getTexture(Color.WHITE), new Dimensions3(5f, 15f, 5f));
-    worldObject = new WorldObject(model, new Vector3(), WorldObject.CollisionType.STANDARD);
 
     camera = new PerspectiveCamera();
     camera.fieldOfView = 95;
@@ -68,7 +67,6 @@ public class PlayerController extends Actor {
     // Update camera rotation based on mouse movement
     float yaw = cameraRotation.getYaw() - Gdx.input.getDeltaX() * engine.getDelta() * Constants.Player.mouseSensitivity;
     float pitch = MathUtils.clamp(cameraRotation.getPitch() + Gdx.input.getDeltaY() * engine.getDelta() * Constants.Player.mouseSensitivity, -89f, 89f);
-
     float roll = cameraRotation.getRoll();
     cameraRotation = new EulerAngles(yaw, pitch, roll);
 

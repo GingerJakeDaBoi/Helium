@@ -1,4 +1,4 @@
-package org.noble.helium.actors;
+package org.noble.helium.subsystems.actors;
 
 import com.badlogic.gdx.math.Vector3;
 import org.noble.helium.Helium;

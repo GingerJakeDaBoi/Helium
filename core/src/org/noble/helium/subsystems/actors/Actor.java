@@ -1,4 +1,4 @@
-package org.noble.helium.actors;
+package org.noble.helium.subsystems.actors;
 
 import com.badlogic.gdx.math.Vector3;
 import com.badlogic.gdx.utils.Disposable;
@@ -15,6 +15,7 @@ public abstract class Actor implements Disposable {
     this.speed = speed;
     isDead = false;
     worldObject = object;
+    Actors.getInstance().addActor(this);
   }
 
   public boolean isDead() {

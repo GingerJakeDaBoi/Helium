@@ -10,6 +10,7 @@ import com.badlogic.gdx.graphics.g3d.environment.DirectionalLight;
 import com.badlogic.gdx.utils.ScreenUtils;
 import org.noble.helium.handling.LevelHandler;
 import org.noble.helium.subsystems.Audio;
+import org.noble.helium.subsystems.actors.Actors;
 import org.noble.helium.subsystems.world.World;
 import org.noble.helium.handling.TextureHandler;
 import org.noble.helium.subsystems.ui.UserInterface;
@@ -93,6 +94,7 @@ public class Helium extends Game {
     subsystems.add(World.getInstance());
     subsystems.add(InputProcessing.getInstance());
     subsystems.add(UserInterface.getInstance());
+    subsystems.add(Actors.getInstance());
 
     modelBatch = new HeliumModelBatch();
     HeliumIO.println(Constants.Engine.prettyName, "Ready to render!");

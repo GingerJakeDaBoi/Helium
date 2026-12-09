@@ -3,7 +3,7 @@ package org.noble.helium.subsystems.input;
 import com.badlogic.gdx.Input;
 import org.noble.helium.Constants;
 import org.noble.helium.Helium;
-import org.noble.helium.actors.PlayerController;
+import org.noble.helium.subsystems.actors.PlayerController;
 import org.noble.helium.subsystems.Subsystem;
 import org.noble.helium.subsystems.input.Action.InputFunction;
 
