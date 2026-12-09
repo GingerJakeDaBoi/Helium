@@ -11,7 +11,6 @@ import org.noble.helium.Constants;
 import org.noble.helium.Helium;
 import org.noble.helium.HeliumIO;
 import org.noble.helium.math.EulerAngles;
-import org.noble.helium.subsystems.world.World;
 import org.noble.helium.handling.TextureHandler;
 import org.noble.helium.math.Dimensions3;
 import org.noble.helium.rendering.HeliumModelBuilder;
@@ -22,219 +21,98 @@ import org.noble.helium.subsystems.world.WorldObject;
 import java.util.ArrayList;
 
 public class PlayerController extends Actor {
-  private final PerspectiveCamera m_camera;
-  private final Helium m_engine;
-  private static PlayerController m_instance;
-  private final PlayerType m_playerType;
-  private final Vector3 m_velocity;
-  private EulerAngles m_cameraRotation;
+  private final PerspectiveCamera camera;
+  private final Helium engine;
+  private static PlayerController instance;
+  private EulerAngles cameraRotation;
 
   private PlayerController() {
     super(null, 100, 8f);
-    m_playerType = PlayerType.STANDARD;
-    m_engine = Helium.getInstance();
+    engine = Helium.getInstance();
 
     HeliumModelBuilder modelBuilder = HeliumModelBuilder.getInstance();
     TextureHandler textureHandler = TextureHandler.getInstance();
     Model model = modelBuilder.create(HeliumModelBuilder.Shape.CUBE, textureHandler.getTexture(Color.WHITE), new Dimensions3(5f, 15f, 5f));
-    m_worldObject = new WorldObject(model, new Vector3(), WorldObject.CollisionType.STANDARD);
+    worldObject = new WorldObject(model, new Vector3(), WorldObject.CollisionType.STANDARD);
 
-    m_camera = new PerspectiveCamera();
-    m_camera.fieldOfView = 95;
-    m_camera.viewportWidth = Gdx.graphics.getWidth();
-    m_camera.viewportHeight = Gdx.graphics.getHeight();
-    m_camera.position.set(10f, 10f, 10f);
+    camera = new PerspectiveCamera();
+    camera.fieldOfView = 95;
+    camera.viewportWidth = Gdx.graphics.getWidth();
+    camera.viewportHeight = Gdx.graphics.getHeight();
+    camera.position.set(10f, 10f, 10f);
 
-    m_camera.near = 0.1f;
-    m_camera.far = 5000f;
-    m_cameraRotation = new EulerAngles(0f, 0f, 0f);
-
-    m_velocity = new Vector3();
+    camera.near = 0.1f;
+    camera.far = 5000f;
+    cameraRotation = new EulerAngles(0f, 0f, 0f);
   }
 
   public static PlayerController getInstance() {
-    if (m_instance == null) {
-      m_instance = new PlayerController();
+    if (instance == null) {
+      instance = new PlayerController();
     }
-    return m_instance;
+    return instance;
   }
 
   public PerspectiveCamera getCamera() {
-    return m_camera;
-  }
-
-  public void setVelocity(Vector3 velocity) {
-    m_velocity.set(velocity);
+    return camera;
   }
 
   @Override
   public void setPosition(Vector3 pos) {
     super.setPosition(pos);
-    m_camera.position.set(pos);
-    m_worldObject.setPosition(pos);
-  }
-
-  private ArrayList<WorldObject> getCollisions() {
-    ArrayList<WorldObject> collisions = new ArrayList<>();
-    for (WorldObject object : World.getInstance().getAllObjects()) {
-      if (!object.equals(m_worldObject) && m_worldObject.isColliding(object)) {
-        collisions.add(object);
-      }
-    }
-    return collisions;
+    camera.position.set(pos);
+    worldObject.setPosition(pos);
   }
 
   private void rotate() {
     // Update camera rotation based on mouse movement
-    float yaw = m_cameraRotation.getYaw() - Gdx.input.getDeltaX() * m_engine.getDelta() * Constants.Player.k_mouseSensitivity;
-    float pitch = MathUtils.clamp(m_cameraRotation.getPitch() + Gdx.input.getDeltaY() * m_engine.getDelta() * Constants.Player.k_mouseSensitivity, -89f, 89f);
-    if (m_playerType == PlayerType.DOOM) {
-      pitch = 0f;
-    }
-    float roll = m_cameraRotation.getRoll();
-    m_cameraRotation = new EulerAngles(yaw, pitch, roll);
+    float yaw = cameraRotation.getYaw() - Gdx.input.getDeltaX() * engine.getDelta() * Constants.Player.mouseSensitivity;
+    float pitch = MathUtils.clamp(cameraRotation.getPitch() + Gdx.input.getDeltaY() * engine.getDelta() * Constants.Player.mouseSensitivity, -89f, 89f);
 
-    Quaternion quaternion = new Quaternion().setEulerAngles(m_cameraRotation.getYaw(), m_cameraRotation.getPitch(), m_cameraRotation.getRoll());
-    m_camera.direction.set(Vector3.Z).mul(quaternion);
+    float roll = cameraRotation.getRoll();
+    cameraRotation = new EulerAngles(yaw, pitch, roll);
+
+    Quaternion quaternion = new Quaternion().setEulerAngles(cameraRotation.getYaw(), cameraRotation.getPitch(), cameraRotation.getRoll());
+    camera.direction.set(Vector3.Z).mul(quaternion);
   }
 
   private void setVectorFromKeyboard(Vector3 nextPos, Vector3 tmp) {
     ArrayList<Action> actions = InputProcessing.getInstance().getQueuedActions();
-    m_camera.direction.set(Vector3.Z).mul(new Quaternion().setEulerAngles(m_cameraRotation.getYaw(), 0, 0));
+    final boolean ghostMode = true;
+    if(!ghostMode) {
+      camera.direction.set(Vector3.Z).mul(new Quaternion().setEulerAngles(cameraRotation.getYaw(), 0, 0));
+    }
     for (Action a : actions) {
       if (a.getFunction() == Action.InputFunction.STRAFE_FORWARD) {
-        nextPos.add(tmp.set(m_camera.direction).scl(getSpeed() * m_engine.getDelta()));
+        nextPos.add(tmp.set(camera.direction).scl(getSpeed() * engine.getDelta()));
       }
       if (a.getFunction() == Action.InputFunction.STRAFE_BACKWARD) {
-        nextPos.add(tmp.set(m_camera.direction).scl(-getSpeed() * m_engine.getDelta()));
+        nextPos.add(tmp.set(camera.direction).scl(-getSpeed() * engine.getDelta()));
       }
       if (a.getFunction() == Action.InputFunction.STRAFE_LEFT) {
-        nextPos.add(tmp.set(m_camera.direction).crs(m_camera.up).nor().scl(-getSpeed() * m_engine.getDelta()));
+        nextPos.add(tmp.set(camera.direction).crs(camera.up).nor().scl(-getSpeed() * engine.getDelta()));
       }
       if (a.getFunction() == Action.InputFunction.STRAFE_RIGHT) {
-        nextPos.add(tmp.set(m_camera.direction).crs(m_camera.up).nor().scl(getSpeed() * m_engine.getDelta()));
+        nextPos.add(tmp.set(camera.direction).crs(camera.up).nor().scl(getSpeed() * engine.getDelta()));
       }
     }
-    m_camera.direction.set(Vector3.Z).mul(new Quaternion().setEulerAngles(m_cameraRotation.getYaw(), m_cameraRotation.getPitch(), m_cameraRotation.getRoll()));
+    camera.direction.set(Vector3.Z).mul(new Quaternion().setEulerAngles(cameraRotation.getYaw(), cameraRotation.getPitch(), cameraRotation.getRoll()));
   }
 
   private void translate() {
     // Move the camera based on keyboard input
-    Vector3 nextPos = m_camera.position.cpy();
+    Vector3 nextPos = camera.position.cpy();
     Vector3 tmp = new Vector3();
-    ArrayList<WorldObject> collisions = getCollisions();
-    boolean shouldJump = false;
 
-    ArrayList<Action> actions = InputProcessing.getInstance().getQueuedActions();
-    for (Action a : actions) {
-      if (a.getFunction() == Action.InputFunction.JUMP) {
-        shouldJump = true;
-        break;
-      }
-    }
-
-    switch (m_playerType) {
-      case STANDARD, DOOM -> {
-        calculateCollisions(nextPos, collisions, shouldJump);
-        m_velocity.y -= Constants.Player.k_gravity * m_engine.getDelta();
-
-        setVectorFromKeyboard(nextPos, tmp);
-        nextPos.y += m_velocity.y * m_engine.getDelta();
-      }
-      case FLY -> {
-        calculateCollisions(nextPos, collisions, shouldJump);
-        setVectorFromKeyboard(nextPos, tmp);
-      }
-      case GHOST -> setVectorFromKeyboard(nextPos, tmp);
-    }
-
+    setVectorFromKeyboard(nextPos, tmp);
     setPosition(nextPos);
-
-  }
-
-  private void calculateCollisions(Vector3 nextPos, ArrayList<WorldObject> collisions, boolean wantsToJump) {
-    boolean shouldCalculate = true;
-    boolean hasClimbable = false;
-
-    for (WorldObject collision : collisions) {
-      Vector3 objPos = collision.getPosition();
-      Dimensions3 objDims = collision.getDimensions();
-      Vector3 myPos = m_worldObject.getPosition();
-      Dimensions3 myDims = m_worldObject.getDimensions();
-
-      // Handle climbable surfaces
-      if (collision.getCollisionType() == WorldObject.CollisionType.CLIMBABLE) {
-        hasClimbable = true;
-
-        float topOfObject = objPos.y + objDims.getHeight() / 2f;
-        float targetY = topOfObject + myDims.getHeight() / 2f;
-        float yMovement = targetY - nextPos.y;
-
-        if (targetY > nextPos.y && yMovement < 3f) {
-          float speed = m_engine.getDelta() * getSpeed();
-          nextPos.y += yMovement * speed;
-          if (wantsToJump) {
-            m_velocity.y = Constants.Player.k_jumpVerticalVelocity;
-          } else {
-            m_velocity.y = 0.0f;
-          }
-          shouldCalculate = false;
-        }
-      }
-
-      // Calculate extents
-      float extentA_x = myDims.getWidth() / 2f;
-      float extentB_x = objDims.getWidth() / 2f;
-
-      float extentA_y = myDims.getHeight() / 2f;
-      float extentB_y = objDims.getHeight() / 2f;
-
-      float extentA_z = myDims.getDepth() / 2f;
-      float extentB_z = objDims.getDepth() / 2f;
-
-      // Calculate overlaps
-      float overlapX = (extentA_x + extentB_x) - Math.abs(myPos.x - objPos.x);
-      float overlapY = (extentA_y + extentB_y) - Math.abs(myPos.y - objPos.y);
-      float overlapZ = (extentA_z + extentB_z) - Math.abs(myPos.z - objPos.z);
-
-      if (!shouldCalculate) {
-        continue;
-      }
-
-      // Resolve the smallest axis of overlap
-      if (overlapX < overlapY && overlapX < overlapZ) {
-        if (myPos.x < objPos.x) {
-          nextPos.x = objPos.x - (extentA_x + extentB_x);
-        } else {
-          nextPos.x = objPos.x + (extentA_x + extentB_x);
-        }
-      } else if (overlapY < overlapX && overlapY < overlapZ) {
-        if (myPos.y < objPos.y) {
-          nextPos.y = objPos.y - (extentA_y + extentB_y);
-        } else {
-          nextPos.y = objPos.y + (extentA_y + extentB_y);
-        }
-
-        m_velocity.y = 0.0f;
-      } else {
-        if (myPos.z < objPos.z) {
-          nextPos.z = objPos.z - (extentA_z + extentB_z);
-        } else {
-          nextPos.z = objPos.z + (extentA_z + extentB_z);
-        }
-      }
-
-      if (wantsToJump && (m_velocity.y == 0.0f || hasClimbable)) {
-        m_velocity.y = Constants.Player.k_jumpVerticalVelocity;
-      }
-    }
   }
 
   public void update() {
     rotate();
     translate();
-    m_camera.update();
-    m_worldObject.update();
+    camera.update();
+    worldObject.update();
 
     if (getHealth() <= 0) {
       HeliumIO.notify("Player", "You Died!");
@@ -243,15 +121,10 @@ public class PlayerController extends Actor {
   }
 
   public void reset() {
-    m_velocity.y = 0.0f;
     setPosition(new Vector3(0f, 0f, 0f));
   }
 
   @Override
   public void dispose() {
-  }
-
-  public enum PlayerType {
-    STANDARD, DOOM, FLY, GHOST
   }
 }

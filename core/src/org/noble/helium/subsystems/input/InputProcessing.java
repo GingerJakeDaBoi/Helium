@@ -50,8 +50,8 @@ public class InputProcessing extends Subsystem {
     ArrayList<Action> pressedActions = getQueuedActions();
     for (Action action : pressedActions) {
       switch (action.getFunction()) {
-        case MOVE_FASTER -> m_player.setSpeed(Constants.Player.k_fastSpeed);
-        case MOVE_STANDARD -> m_player.setSpeed(Constants.Player.k_defaultSpeed);
+        case MOVE_FASTER -> m_player.setSpeed(Constants.Player.fastSpeed);
+        case MOVE_STANDARD -> m_player.setSpeed(Constants.Player.defaultSpeed);
         case TOGGLE_PAUSE -> {
           if(m_helium.getState() == Helium.State.PAUSE) {
             m_helium.setState(Helium.State.PLAY);
@@ -75,6 +75,7 @@ public class InputProcessing extends Subsystem {
   }
 
   public ArrayList<Action> getQueuedActions() {
+    //TODO: This is horrible, maybe integrate this unto update()?
     ArrayList<Action> pressedActions = new ArrayList<>();
     for (Action action : m_keyBindings) {
       if (action.shouldFire()) {

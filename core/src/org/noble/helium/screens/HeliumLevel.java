@@ -21,6 +21,6 @@ public abstract class HeliumLevel extends BaseScreen {
       init();
     }
     super.render(delta);
-    m_batch.end();
+    batch.end();
   }
 }

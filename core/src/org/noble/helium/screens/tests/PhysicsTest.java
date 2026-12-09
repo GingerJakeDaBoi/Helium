@@ -20,38 +20,38 @@ public class PhysicsTest extends HeliumLevel {
   public void init() {
     super.init();
     Audio.getInstance().playSound("Haggstrom.mp3");
-    m_actorHandler.addActor(new Enemy(new WorldObject(m_modelBuilder.create(HeliumModelBuilder.Shape.CUBE,
-        m_textureHandler.getTexture(Color.RED), new Dimensions3(2f, 2f, 2f)),
+    actorHandler.addActor(new Enemy(new WorldObject(modelBuilder.create(HeliumModelBuilder.Shape.CUBE,
+        textureHandler.getTexture(Color.RED), new Dimensions3(2f, 2f, 2f)),
         new Vector3(100f, 5f, 0f), WorldObject.CollisionType.NONE), 10,
-        10, 5f, m_player));
+        10, 5f, player));
 
-    new WorldObject(m_modelBuilder.create(HeliumModelBuilder.Shape.CUBE,m_textureHandler.getTexture(Color.CORAL),
+    new WorldObject(modelBuilder.create(HeliumModelBuilder.Shape.CUBE, textureHandler.getTexture(Color.CORAL),
         new Dimensions3(50f, 100f, 5f)),new Vector3(0f, 10f, 20f),WorldObject.CollisionType.STANDARD);
-    new WorldObject(m_modelBuilder.create(HeliumModelBuilder.Shape.CUBE, m_textureHandler.getTexture(Color.OLIVE),
+    new WorldObject(modelBuilder.create(HeliumModelBuilder.Shape.CUBE, textureHandler.getTexture(Color.OLIVE),
         new Dimensions3(30f, 1f, 50f)),new Vector3(50f, 0f, 0f),WorldObject.CollisionType.STANDARD);
-    new WorldObject(m_modelBuilder.create(HeliumModelBuilder.Shape.CUBE,m_textureHandler.getTexture(Color.FIREBRICK),
+    new WorldObject(modelBuilder.create(HeliumModelBuilder.Shape.CUBE, textureHandler.getTexture(Color.FIREBRICK),
         new Dimensions3(30f, 10f, 50f)),new Vector3(),WorldObject.CollisionType.STANDARD);
-    new WorldObject(m_modelBuilder.create(HeliumModelBuilder.Shape.CUBE, m_textureHandler.getTexture(Color.CHARTREUSE),
+    new WorldObject(modelBuilder.create(HeliumModelBuilder.Shape.CUBE, textureHandler.getTexture(Color.CHARTREUSE),
         new Dimensions3(30f, 1f, 50f)),new Vector3(90f, 0f, 0f),WorldObject.CollisionType.STANDARD);
-    new WorldObject(m_modelBuilder.create(HeliumModelBuilder.Shape.CUBE, m_textureHandler.getTexture("textures/Sky/dusan-osmokrovic.jpg"),
+    new WorldObject(modelBuilder.create(HeliumModelBuilder.Shape.CUBE, textureHandler.getTexture("textures/Sky/dusan-osmokrovic.jpg"),
         new Dimensions3(30f, 30f, 30f)),new Vector3(130f, 0f, 0f),WorldObject.CollisionType.STANDARD);
-    new WorldObject(m_modelBuilder.create(HeliumModelBuilder.Shape.CUBE, m_textureHandler.getTexture(Color.WHITE),
+    new WorldObject(modelBuilder.create(HeliumModelBuilder.Shape.CUBE, textureHandler.getTexture(Color.WHITE),
         new Dimensions3(5f, 100.1f, 16f)),new Vector3(5f, 10f, 25f),WorldObject.CollisionType.CLIMBABLE);
 
     for(int i = 0; i < 200; i++) {
-      new WorldObject(m_modelBuilder.create(HeliumModelBuilder.Shape.CUBE, m_textureHandler.getTexture(Color.BLUE),
+      new WorldObject(modelBuilder.create(HeliumModelBuilder.Shape.CUBE, textureHandler.getTexture(Color.BLUE),
           new Dimensions3(2f,1f, 30f)),new Vector3(170 + (i), i, 0),WorldObject.CollisionType.CLIMBABLE);
     }
 
-    m_player.setPosition(new Vector3(0, 50, 0));
+    player.setPosition(new Vector3(0, 50, 0));
   }
 
   @Override
   public void render(float delta) {
     super.render(delta);
 
-    if (m_player.getPosition().y < -100f) {
-      m_player.setPosition(new Vector3(m_player.getX(), 150, m_player.getZ()));
+    if (player.getPosition().y < -100f) {
+      player.setPosition(new Vector3(player.getX(), 150, player.getZ()));
     }
   }
 }

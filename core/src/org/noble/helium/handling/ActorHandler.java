@@ -5,32 +5,33 @@ import org.noble.helium.actors.Actor;
 import java.util.ArrayList;
 
 public class ActorHandler {
-  private static ActorHandler m_instance;
-  private final ArrayList<Actor> m_actors;
+  //TODO: Should be a subsystem
+  private static ActorHandler instance;
+  private final ArrayList<Actor> actors;
 
   private ActorHandler() {
-    m_actors = new ArrayList<>();
+    actors = new ArrayList<>();
   }
 
   public static ActorHandler getInstance() {
-    if(m_instance == null) {
-      m_instance = new ActorHandler();
+    if(instance == null) {
+      instance = new ActorHandler();
     }
-    return m_instance;
+    return instance;
   }
 
   public void update() {
-    for (Actor actor : m_actors) {
+    for (Actor actor : actors) {
       actor.update();
     }
-    m_actors.removeIf(Actor::isDead);
+    actors.removeIf(Actor::isDead);
   }
 
   public void addActor(Actor actor) {
-    m_actors.add(actor);
+    actors.add(actor);
   }
 
   public void clear() {
-    m_actors.clear();
+    actors.clear();
   }
 }

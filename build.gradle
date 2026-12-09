@@ -18,7 +18,7 @@ allprojects {
     version = '1.0'
     ext {
         appName = "Helium"
-        gdxVersion = '1.14.0'
+        gdxVersion = '1.14.2'
         roboVMVersion = '2.3.20'
         box2DLightsVersion = '1.5'
         ashleyVersion = '1.7.4'

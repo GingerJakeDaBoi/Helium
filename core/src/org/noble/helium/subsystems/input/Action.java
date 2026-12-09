@@ -3,29 +3,29 @@ package org.noble.helium.subsystems.input;
 import com.badlogic.gdx.Gdx;
 
 public class Action {
-  final int m_keyCode;
-  private final InputFunction m_function;
-  private final InputType m_inputType;
+  final int keyCode;
+  private final InputFunction function;
+  private final InputType inputType;
 
   public Action(int keyCode, InputFunction action, InputType inputType) {
-    m_keyCode = keyCode;
-    m_function = action;
-    m_inputType = inputType;
+    this.keyCode = keyCode;
+    function = action;
+    this.inputType = inputType;
   }
 
   public boolean shouldFire() {
-    if(m_inputType == InputType.PRESSED) {
-      return Gdx.input.isKeyPressed(m_keyCode);
-    } else if(m_inputType == InputType.RELEASED) {
-      return !Gdx.input.isKeyPressed(m_keyCode);
-    } else if(m_inputType == InputType.JUST_PRESSED) {
-      return Gdx.input.isKeyJustPressed(m_keyCode);
+    if(inputType == InputType.PRESSED) {
+      return Gdx.input.isKeyPressed(keyCode);
+    } else if(inputType == InputType.RELEASED) {
+      return !Gdx.input.isKeyPressed(keyCode);
+    } else if(inputType == InputType.JUST_PRESSED) {
+      return Gdx.input.isKeyJustPressed(keyCode);
     }
     return false;
   }
 
   public InputFunction getFunction() {
-    return m_function;
+    return function;
   }
 
   public enum InputFunction {

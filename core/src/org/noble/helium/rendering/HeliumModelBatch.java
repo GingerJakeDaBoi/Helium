@@ -4,25 +4,25 @@ import com.badlogic.gdx.graphics.Camera;
 import com.badlogic.gdx.graphics.g3d.ModelBatch;
 
 public class HeliumModelBatch extends ModelBatch {
-  private boolean m_working;
+  private boolean working;
 
   public HeliumModelBatch() {
     super();
   }
 
   public boolean isWorking() {
-    return m_working;
+    return working;
   }
 
   @Override
   public void begin(Camera cam) {
     super.begin(cam);
-    m_working = true;
+    working = true;
   }
 
   @Override
   public void end() {
     super.end();
-    m_working = false;
+    working = false;
   }
 }

@@ -6,28 +6,28 @@ import org.noble.helium.subsystems.Audio;
 import org.noble.helium.subsystems.world.WorldObject;
 
 public class Enemy extends Actor {
-  private final Actor m_followingActor;
-  private final int m_strength;
-  private float m_timer;
+  private final Actor followingActor;
+  private final int strength;
+  private float timer;
 
   public Enemy(WorldObject object, int startingHealth, int strength, float speed, Actor followingActor) {
     super(object, startingHealth, speed);
-    m_strength = strength;
-    m_followingActor = followingActor;
-    m_timer = 0.0f;
+    this.strength = strength;
+    this.followingActor = followingActor;
+    timer = 0.0f;
   }
 
   @Override
   public void update() {
-    m_worldObject.update();
+    worldObject.update();
     Vector3 nextPosition = new Vector3(getPosition().x, getPosition().y, getPosition().z);
     float delta = Helium.getInstance().getDelta();
-    WorldObject target = m_followingActor.getWorldObject();
+    WorldObject target = followingActor.getWorldObject();
     if (target == null) {
       return;
     }
 
-    if (!m_worldObject.getBox().intersects(target.getBox())) {
+    if (!worldObject.getBox().intersects(target.getBox())) {
       if (target.getPosition().x > getX()) {
         nextPosition.x += getSpeed() * delta;
       } else if (target.getPosition().x < getX()) {
@@ -45,13 +45,13 @@ public class Enemy extends Actor {
       } else if (target.getPosition().z < getZ()) {
         nextPosition.z -= getSpeed() * delta;
       }
-      m_timer = 1.0f;
+      timer = 1.0f;
     } else {
-      m_timer += delta;
-      if(m_timer >= 1.0f) {
-        m_followingActor.setHealth(m_followingActor.getHealth() - m_strength);
+      timer += delta;
+      if(timer >= 1.0f) {
+        followingActor.setHealth(followingActor.getHealth() - strength);
         Audio.getInstance().playSound("hurt.wav");
-        m_timer = 0.0f;
+        timer = 0.0f;
       }
     }
 
@@ -69,6 +69,6 @@ public class Enemy extends Actor {
   @Override
   public void setPosition(Vector3 position) {
     super.setPosition(position);
-    m_worldObject.setPosition(position);
+    worldObject.setPosition(position);
   }
 }

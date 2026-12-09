@@ -2,16 +2,16 @@ package org.noble.helium;
 
 public class Constants {
   public static class Engine {
-    public static final String k_prettyName = "Helium";
-    public static final String k_build = "Helium-INDEV";
+    public static final String prettyName = "Helium";
+    public static final String build = "Helium-INDEV";
   }
 
   public static class Player {
-    public static final float k_defaultSpeed = 60.0f;
-    public static final float k_fastSpeed = 120.0f;
-    public static final float k_jumpVerticalVelocity = 60.0f;
-    public static final float k_terminalVelocity = 100.0f;
-    public static final float k_gravity = (float) Math.pow(9.81,2); //9.81^2 is real gravity
-    public static final float k_mouseSensitivity = 10f;
+    public static final float defaultSpeed = 60.0f;
+    public static final float fastSpeed = 120.0f;
+    public static final float jumpVerticalVelocity = 60.0f;
+    public static final float terminalVelocity = 100.0f;
+    public static final float gravity = (float) Math.pow(9.81,2); //9.81^2 is real gravity
+    public static final float mouseSensitivity = 10f;
   }
 }

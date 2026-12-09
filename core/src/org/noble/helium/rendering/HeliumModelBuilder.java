@@ -13,34 +13,34 @@ import org.noble.helium.HeliumIO;
 import org.noble.helium.math.Dimensions3;
 
 public class HeliumModelBuilder {
-  private static HeliumModelBuilder m_instance;
-  private final ModelBuilder m_modelBuilder;
-  private final GLTFLoader m_GLTFLoader;
-  private final ObjLoader m_objLoader;
+  private static HeliumModelBuilder instance;
+  private final ModelBuilder modelBuilder;
+  private final GLTFLoader GLTFLoader;
+  private final ObjLoader objLoader;
 
   private HeliumModelBuilder() {
-    m_modelBuilder = new ModelBuilder();
-    m_GLTFLoader = new GLTFLoader();
-    m_objLoader = new ObjLoader();
+    modelBuilder = new ModelBuilder();
+    GLTFLoader = new GLTFLoader();
+    objLoader = new ObjLoader();
   }
 
   public static HeliumModelBuilder getInstance() {
-    if(m_instance == null) {
-      m_instance = new HeliumModelBuilder();
+    if(instance == null) {
+      instance = new HeliumModelBuilder();
     }
-    return m_instance;
+    return instance;
   }
 
   public Model create(Shape shape, Texture texture, Dimensions3 dimensions) {
     switch(shape) {
       case CUBE -> {
-        return m_modelBuilder.createBox(
+        return modelBuilder.createBox(
             dimensions.getWidth(), dimensions.getHeight(), dimensions.getDepth(),
             new Material(TextureAttribute.createDiffuse(texture)),
             VertexAttributes.Usage.Position | VertexAttributes.Usage.Normal | VertexAttributes.Usage.TextureCoordinates);
       }
       case SPHERE -> {
-        return m_modelBuilder.createSphere(
+        return modelBuilder.createSphere(
             dimensions.getWidth(), dimensions.getHeight(), dimensions.getDepth(), 100, 100,
             new Material(TextureAttribute.createNormal(texture)),
             VertexAttributes.Usage.Position | VertexAttributes.Usage.Normal | VertexAttributes.Usage.TextureCoordinates);
@@ -55,10 +55,10 @@ public class HeliumModelBuilder {
   public Model create(String path, Texture texture, ModelType type) {
     switch(type) {
       case GLTF -> {
-        return m_GLTFLoader.load(Gdx.files.internal(path)).scene.model;
+        return GLTFLoader.load(Gdx.files.internal(path)).scene.model;
       }
       case OBJ -> {
-        return m_objLoader.loadModel(Gdx.files.internal(path));
+        return objLoader.loadModel(Gdx.files.internal(path));
       }
       default -> {
         HeliumIO.error("Model Builder", new IllegalArgumentException("Unknown model type " + type),

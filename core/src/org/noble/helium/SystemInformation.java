@@ -11,19 +11,19 @@ import oshi.software.os.OperatingSystem;
  * Exposes system information for quick access
  */
 public class SystemInformation {
-  private static SystemInformation m_instance;
-  private final String m_osName;
-  private final String m_osVersion;
-  private final String m_cpuName;
-  private final String m_gpuName;
-  private final String m_gpuVendor;
-  private final String m_javaVersion;
-  private final String m_javaVendor;
-  private final String m_manufacturer;
-  private final int m_cpuCores;
-  private final int m_ramMB;
-  private final int m_glVersionMajor;
-  private final int m_glVersionMinor;
+  private static SystemInformation instance;
+  private final String osName;
+  private final String osVersion;
+  private final String cpuName;
+  private final String gpuName;
+  private final String gpuVendor;
+  private final String javaVersion;
+  private final String javaVendor;
+  private final String manufacturer;
+  private final int cpuCores;
+  private final int ramMB;
+  private final int glVersionMajor;
+  private final int glVersionMinor;
 
   private SystemInformation() {
     SystemInfo si = new SystemInfo();
@@ -32,72 +32,72 @@ public class SystemInformation {
     CentralProcessor cpu = hal.getProcessor();
     ComputerSystem system = hal.getComputerSystem();
 
-    m_osName = os.getFamily();
-    m_manufacturer = system.getManufacturer();
-    m_osVersion = os.getVersionInfo().getVersion();
-    m_cpuName = cpu.getProcessorIdentifier().getName();
-    m_cpuCores = cpu.getLogicalProcessorCount();
-    m_gpuName = Gdx.graphics.getGLVersion().getRendererString();
-    m_gpuVendor = Gdx.graphics.getGLVersion().getVendorString();
-    m_javaVersion = System.getProperty("java.version");
-    m_javaVendor = System.getProperty("java.vendor");
-    m_ramMB = (int) (Runtime.getRuntime().maxMemory() / 1024 / 1024);
-    m_glVersionMajor = Gdx.graphics.getGLVersion().getMajorVersion();
-    m_glVersionMinor = Gdx.graphics.getGLVersion().getMinorVersion();
+    osName = os.getFamily();
+    manufacturer = system.getManufacturer();
+    osVersion = os.getVersionInfo().getVersion();
+    cpuName = cpu.getProcessorIdentifier().getName();
+    cpuCores = cpu.getLogicalProcessorCount();
+    gpuName = Gdx.graphics.getGLVersion().getRendererString();
+    gpuVendor = Gdx.graphics.getGLVersion().getVendorString();
+    javaVersion = System.getProperty("java.version");
+    javaVendor = System.getProperty("java.vendor");
+    ramMB = (int) (Runtime.getRuntime().maxMemory() / 1024 / 1024);
+    glVersionMajor = Gdx.graphics.getGLVersion().getMajorVersion();
+    glVersionMinor = Gdx.graphics.getGLVersion().getMinorVersion();
   }
 
   public static SystemInformation getInstance() {
-    if (m_instance == null) {
-      m_instance = new SystemInformation();
+    if (instance == null) {
+      instance = new SystemInformation();
     }
-    return m_instance;
+    return instance;
   }
 
   public String getOSName() {
-    return m_osName;
+    return osName;
   }
 
   public String getCPUName() {
-    return m_cpuName;
+    return cpuName;
   }
 
   public String getGPUName() {
-    return m_gpuName;
+    return gpuName;
   }
 
   public String getGPUVendor() {
-    return m_gpuVendor;
+    return gpuVendor;
   }
 
   public int getRAMMB() {
-    return m_ramMB;
+    return ramMB;
   }
 
   public int getCPUCores() {
-    return m_cpuCores;
+    return cpuCores;
   }
 
   public int getGLVersionMajor() {
-    return m_glVersionMajor;
+    return glVersionMajor;
   }
 
   public int getGLVersionMinor() {
-    return m_glVersionMinor;
+    return glVersionMinor;
   }
 
   public String getJavaVersion() {
-    return m_javaVersion;
+    return javaVersion;
   }
 
   public String getJavaVendor() {
-    return m_javaVendor;
+    return javaVendor;
   }
 
   public String getOSVersion() {
-    return m_osVersion;
+    return osVersion;
   }
 
   public String getSystemManufacturer() {
-    return m_manufacturer;
+    return manufacturer;
   }
 }

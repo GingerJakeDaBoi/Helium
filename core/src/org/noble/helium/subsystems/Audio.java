@@ -8,17 +8,17 @@ import org.noble.helium.HeliumIO;
 import java.util.ArrayList;
 
 public class Audio extends Subsystem {
-  private static Audio m_instance = null;
-  private boolean m_isEnabled;
-  private final MiniAudio m_miniAudio;
-  private final ArrayList<MASound> m_queuedSounds;
-  private final ArrayList<MASound> m_instantSounds;
+  private static Audio instance = null;
+  private boolean isEnabled;
+  private final MiniAudio miniAudio;
+  private final ArrayList<MASound> queuedSounds;
+  private final ArrayList<MASound> instantSounds;
 
   private Audio() {
-    m_miniAudio = new MiniAudio();
-    m_isEnabled = true;
-    m_queuedSounds = new ArrayList<>();
-    m_instantSounds = new ArrayList<>();
+    miniAudio = new MiniAudio();
+    isEnabled = true;
+    queuedSounds = new ArrayList<>();
+    instantSounds = new ArrayList<>();
     HeliumIO.println("Audio", "Audio subsystem initialized");
   }
 
@@ -27,10 +27,10 @@ public class Audio extends Subsystem {
    * @return The audio subsystem
    */
   public static Audio getInstance() {
-    if(m_instance == null) {
-      m_instance = new Audio();
+    if(instance == null) {
+      instance = new Audio();
     }
-    return m_instance;
+    return instance;
   }
 
   /**
@@ -38,7 +38,7 @@ public class Audio extends Subsystem {
    * @return Is any sort of audio supposed to be playing
    */
   public boolean isEnabled() {
-    return m_isEnabled;
+    return isEnabled;
   }
 
   /**
@@ -46,7 +46,7 @@ public class Audio extends Subsystem {
    * @param sound Name of a sound in assets/audio/
    */
   public void playSound(String sound) {
-    m_instantSounds.add(m_miniAudio.createSound("assets/audio/" + sound));
+    instantSounds.add(miniAudio.createSound("assets/audio/" + sound));
   }
 
   /**
@@ -54,7 +54,7 @@ public class Audio extends Subsystem {
    * @param sound Name of a sound in assets/audio
    */
   public void queueSound(String sound) {
-    m_queuedSounds.add(m_miniAudio.createSound("assets/audio/" + sound));
+    queuedSounds.add(miniAudio.createSound("assets/audio/" + sound));
   }
 
   /**
@@ -70,20 +70,20 @@ public class Audio extends Subsystem {
   @Override
   public void update() {
     //Handle sounds that are supposed to play one-after-another
-    if(!m_queuedSounds.isEmpty()) {
-      if(m_queuedSounds.get(0).isEnd()) {
-        m_queuedSounds.get(0).dispose();
-        m_queuedSounds.remove(0);
-      } else if(!m_queuedSounds.get(0).isPlaying()) {
-        m_queuedSounds.get(0).play();
+    if(!queuedSounds.isEmpty()) {
+      if(queuedSounds.get(0).isEnd()) {
+        queuedSounds.get(0).dispose();
+        queuedSounds.remove(0);
+      } else if(!queuedSounds.get(0).isPlaying()) {
+        queuedSounds.get(0).play();
       }
     }
 
     //Handle instantaneous sounds
-    for(MASound sound : m_instantSounds) {
+    for(MASound sound : instantSounds) {
       if(sound.isEnd()) {
         sound.dispose();
-        m_instantSounds.remove(sound);
+        instantSounds.remove(sound);
         break;
       } else if (!sound.isPlaying()) {
         sound.play();
@@ -93,16 +93,16 @@ public class Audio extends Subsystem {
     //TODO: Pause the sounds without stopping the engine, this is temporary.
     Helium.State gameState = Helium.getInstance().getState();
     if(gameState == Helium.State.PAUSE && isEnabled()) {
-      m_isEnabled = false;
-      m_miniAudio.stopEngine();
+      isEnabled = false;
+      miniAudio.stopEngine();
     } else if (gameState == Helium.State.PLAY && !isEnabled()) {
-      m_isEnabled = true;
-      m_miniAudio.startEngine();
+      isEnabled = true;
+      miniAudio.startEngine();
     }
   }
 
   @Override
   public void dispose() {
-    m_miniAudio.dispose();
+    miniAudio.dispose();
   }
 }

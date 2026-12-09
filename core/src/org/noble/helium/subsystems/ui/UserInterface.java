@@ -19,55 +19,55 @@ import org.noble.helium.subsystems.Subsystem;
 import java.util.HashMap;
 
 public class UserInterface extends Subsystem {
-  private static UserInterface m_instance;
-  private final HashMap<String, VisLabel> m_hudLabels;
-  private final Stage m_stage;
-  private boolean m_showDebug;
+  private static UserInterface instance;
+  private final HashMap<String, VisLabel> hudLabels;
+  private final Stage stage;
+  private boolean showDebug;
   private UserInterface() {
     VisUI.load();
-    m_hudLabels = new HashMap<>();
-    m_stage = new Stage(new ScreenViewport());
-    m_showDebug = false;
-    Gdx.input.setInputProcessor(m_stage);
+    hudLabels = new HashMap<>();
+    stage = new Stage(new ScreenViewport());
+    showDebug = false;
+    Gdx.input.setInputProcessor(stage);
     reset();
   }
 
   public static UserInterface getInstance() {
-    if(m_instance == null) {
-      m_instance = new UserInterface();
+    if(instance == null) {
+      instance = new UserInterface();
     }
-    return m_instance;
+    return instance;
   }
 
   public void addActor(Actor actor) {
-    m_stage.addActor(actor);
+    stage.addActor(actor);
   }
 
   @Override
   public void update() {
-    m_stage.getViewport().update(Gdx.graphics.getWidth(), Gdx.graphics.getHeight(), true);
-    m_stage.act(Helium.getInstance().getDelta());
-    m_stage.draw();
+    stage.getViewport().update(Gdx.graphics.getWidth(), Gdx.graphics.getHeight(), true);
+    stage.act(Helium.getInstance().getDelta());
+    stage.draw();
 
     if(Gdx.input.isKeyJustPressed(Input.Keys.F3)) {
-      m_showDebug = !m_showDebug;
+      showDebug = !showDebug;
       reset();
     }
 
     updateHUD();
-    if(m_showDebug) {
+    if(showDebug) {
       updateDebug();
     }
   }
 
   public void clearStage() {
-    m_stage.clear();
-    m_hudLabels.clear();
+    stage.clear();
+    hudLabels.clear();
   }
 
   private void updateHUD() {
     try {
-      m_hudLabels.get("PLAYER_HEALTH").setText("Player Health: " + PlayerController.getInstance().getHealth());
+      hudLabels.get("PLAYER_HEALTH").setText("Player Health: " + PlayerController.getInstance().getHealth());
     } catch (NullPointerException e) {
       HeliumIO.error("User Interface", e, HeliumIO.ErrorType.NONFATAL, false);
     }
@@ -75,12 +75,12 @@ public class UserInterface extends Subsystem {
 
   private void updateDebug() {
     try {
-      m_hudLabels.get("GAME_FPS").setText("Game FPS: " + Helium.getInstance().getFPS() + ", Frametime: " + Helium.getInstance().getDelta());
-      m_hudLabels.get("PLAYER_POSITION").setText("Player Position: " + PlayerController.getInstance().getPosition());
-      m_hudLabels.get("MEMORY").setText(
+      hudLabels.get("GAME_FPS").setText("Game FPS: " + Helium.getInstance().getFPS() + ", Frametime: " + Helium.getInstance().getDelta());
+      hudLabels.get("PLAYER_POSITION").setText("Player Position: " + PlayerController.getInstance().getPosition());
+      hudLabels.get("MEMORY").setText(
           "Allocated memory: " + Units.bytesToMB(Runtime.getRuntime().totalMemory()) + "MB, " +
           "Free memory: " + Units.bytesToMB(Runtime.getRuntime().freeMemory()) + "MB");
-      m_hudLabels.get("WORLDOBJECT_COUNT").setText("Number of World Objects: " + World.getInstance().getAllObjects().size());
+      hudLabels.get("WORLDOBJECT_COUNT").setText("Number of World Objects: " + World.getInstance().getAllObjects().size());
     } catch (NullPointerException e) {
       HeliumIO.error("User Interface", e, HeliumIO.ErrorType.NONFATAL, false);
     }
@@ -92,13 +92,13 @@ public class UserInterface extends Subsystem {
     playerHealth.setWidth(100);
     playerHealth.setHeight(100);
     addActor(playerHealth);
-    m_hudLabels.put("PLAYER_HEALTH", playerHealth);
+    hudLabels.put("PLAYER_HEALTH", playerHealth);
   }
 
   private void addDebug() {
     //Each of these are 25 Y units apart
     SystemInformation sysInfo = SystemInformation.getInstance();
-    VisLabel engineLabel = new VisLabel(Constants.Engine.k_build + " " +sysInfo.getOSName() + " (" + sysInfo.getOSVersion() + ")");
+    VisLabel engineLabel = new VisLabel(Constants.Engine.build + " " +sysInfo.getOSName() + " (" + sysInfo.getOSVersion() + ")");
     engineLabel.setPosition(0, Gdx.graphics.getHeight() - 70);
     engineLabel.setWidth(100);
     engineLabel.setHeight(100);
@@ -133,33 +133,33 @@ public class UserInterface extends Subsystem {
     gameFPS.setWidth(100);
     gameFPS.setHeight(100);
     addActor(gameFPS);
-    m_hudLabels.put("GAME_FPS", gameFPS);
+    hudLabels.put("GAME_FPS", gameFPS);
 
     VisLabel playerPosition = new VisLabel();
     playerPosition.setPosition(0, Gdx.graphics.getHeight() - 220);
     playerPosition.setWidth(100);
     playerPosition.setHeight(100);
     addActor(playerPosition);
-    m_hudLabels.put("PLAYER_POSITION", playerPosition);
+    hudLabels.put("PLAYER_POSITION", playerPosition);
 
     VisLabel memory = new VisLabel();
     memory.setPosition(0, Gdx.graphics.getHeight() - 245);
     memory.setWidth(100);
     memory.setHeight(100);
     addActor(memory);
-    m_hudLabels.put("MEMORY", memory);
+    hudLabels.put("MEMORY", memory);
 
     VisLabel objects = new VisLabel();
     objects.setPosition(0, Gdx.graphics.getHeight() - 270);
     objects.setWidth(100);
     objects.setHeight(100);
     addActor(objects);
-    m_hudLabels.put("WORLDOBJECT_COUNT", objects);
+    hudLabels.put("WORLDOBJECT_COUNT", objects);
   }
 
   public void reset() {
     clearStage();
-    if(m_showDebug) {
+    if(showDebug) {
       addHUD();
       addDebug();
     } else {
